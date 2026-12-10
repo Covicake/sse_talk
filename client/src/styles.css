@@ -1,0 +1,164 @@
+:root {
+  --fondo: #f5f6f8;
+  --tarjeta: #ffffff;
+  --texto: #12161d;
+  --apagado: #5a6473;
+  --borde: #dde2ea;
+  --acento: #2457d6;
+  --serie-aplauso: #e08a00;
+  --serie-corazon: #e0334c;
+  --serie-mente: #8b5cf6;
+  --serie-risa: #0d9488;
+  --ok: #15803d;
+  --reintento: #b45309;
+  --error: #b91c1c;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0d1117;
+    --tarjeta: #161b24;
+    --texto: #e8ecf2;
+    --apagado: #98a3b3;
+    --borde: #28313e;
+    --acento: #7aa2ff;
+    --serie-aplauso: #fbbf24;
+    --serie-corazon: #fb7185;
+    --serie-mente: #a78bfa;
+    --serie-risa: #2dd4bf;
+    --ok: #4ade80;
+    --reintento: #fbbf24;
+    --error: #f87171;
+  }
+}
+
+:root[data-tema='oscuro'] {
+  --fondo: #0d1117;
+  --tarjeta: #161b24;
+  --texto: #e8ecf2;
+  --apagado: #98a3b3;
+  --borde: #28313e;
+  --acento: #7aa2ff;
+  --serie-aplauso: #fbbf24;
+  --serie-corazon: #fb7185;
+  --serie-mente: #a78bfa;
+  --serie-risa: #2dd4bf;
+  --ok: #4ade80;
+  --reintento: #fbbf24;
+  --error: #f87171;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app { max-width: 1040px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.15rem; margin: 0; letter-spacing: 0.01em; }
+h2 { font-size: 0.95rem; margin: 0 0 8px; color: var(--apagado); font-weight: 600; }
+
+/* --- cabecera ------------------------------------------------------------ */
+.cabecera { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.estado { margin: 0; color: var(--apagado); font-size: 0.9rem; }
+.estado strong { color: var(--texto); }
+.separador { margin: 0 8px; }
+.pagina-actual span:first-child { font-variant-numeric: tabular-nums; }
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--apagado); }
+.punto-abierto { background: var(--ok); }
+.punto-conectando { background: var(--reintento); animation: latido 1s ease-in-out infinite; }
+.punto-cerrado { background: var(--error); }
+@keyframes latido { 50% { opacity: 0.3; } }
+
+/* --- páginas ------------------------------------------------------------- */
+.contenedor-pagina { animation: entrar 0.25s ease-out; }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+.pagina { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 24px 20px; min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.subtitulo { margin: 0; font-size: 1.15rem; color: var(--apagado); max-width: 40ch; }
+.espera { margin: 0; font-size: 1.3rem; color: var(--apagado); }
+.nota { color: var(--apagado); font-size: 0.85rem; margin: 0; }
+
+.numero-grande { margin: 0; font-size: clamp(4.5rem, 16vw, 9rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.puntos { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 760px; min-height: 14px; }
+.punto-cliente { width: 12px; height: 12px; border-radius: 50%; background: var(--acento); animation: aparecer 0.35s ease-out; }
+@keyframes aparecer { from { transform: scale(0); opacity: 0; } }
+
+.mensaje-grande { margin: 0; font-size: clamp(1.8rem, 5.5vw, 3.6rem); font-weight: 700; line-height: 1.2; max-width: 22ch; animation: entrar 0.3s ease-out; }
+
+.estado-grande { margin: 0; font-size: clamp(2rem, 7vw, 4rem); font-weight: 700; display: flex; align-items: center; gap: 14px; }
+.punto-grande { width: 28px; height: 28px; margin: 0; }
+.corte-conectando { border-color: var(--reintento); }
+.corte-cerrado { border-color: var(--error); }
+
+/* --- actividad ----------------------------------------------------------- */
+.pagina-actividad { justify-content: flex-start; align-items: stretch; }
+.reacciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.reaccion { font-size: 2.2rem; width: 80px; height: 80px; border-radius: 16px; border: 1px solid var(--borde); background: var(--fondo); cursor: pointer; transition: transform 0.1s, border-color 0.15s; }
+.reaccion:hover { border-color: var(--acento); }
+.reaccion:active { transform: scale(0.9); }
+
+.grafica { width: 100%; }
+.grafica svg { width: 100%; height: auto; max-height: 380px; display: block; }
+.grafica-vacia { color: var(--apagado); min-height: 220px; display: grid; place-items: center; }
+.rejilla-y { stroke: var(--borde); stroke-width: 1; stroke-dasharray: 3 4; }
+.eje-y, .eje-x { fill: var(--apagado); font-size: 11px; }
+.serie-linea { stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.serie-linea.serie-aplauso { stroke: var(--serie-aplauso); }
+.serie-linea.serie-corazon { stroke: var(--serie-corazon); }
+.serie-linea.serie-mente { stroke: var(--serie-mente); }
+.serie-linea.serie-risa { stroke: var(--serie-risa); }
+.serie-area { stroke: none; }
+.leyenda { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; padding: 0; margin: 4px 0 0; }
+.leyenda li { display: flex; align-items: center; gap: 6px; font-size: 1.1rem; }
+.leyenda strong { font-variant-numeric: tabular-nums; min-width: 1.5ch; text-align: right; }
+.muestra { display: inline-block; width: 12px; height: 12px; border-radius: 4px; }
+.muestra.serie-aplauso { background: var(--serie-aplauso); }
+.muestra.serie-corazon { background: var(--serie-corazon); }
+.muestra.serie-mente { background: var(--serie-mente); }
+.muestra.serie-risa { background: var(--serie-risa); }
+
+/* --- votación ------------------------------------------------------------ */
+.pagina-votacion .votacion { width: 100%; max-width: 640px; border: none; padding: 0; background: transparent; text-align: left; }
+.pagina-votacion .votacion h2 { font-size: clamp(1.3rem, 4vw, 2rem); color: var(--texto); margin-bottom: 16px; text-align: center; }
+.opciones { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 10px; }
+.opcion { position: relative; display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo); color: var(--texto); font: inherit; font-size: 1.1rem; overflow: hidden; }
+button.opcion { cursor: pointer; }
+button.opcion:disabled { cursor: default; }
+.opcion[aria-pressed='true'] { border-color: var(--acento); }
+.barra { position: absolute; inset: 0 auto 0 0; background: var(--acento); opacity: 0.22; transition: width 0.4s; }
+.texto, .cifra { position: relative; }
+
+/* --- texto en streaming -------------------------------------------------- */
+.pagina .tarjeta { width: 100%; border: none; background: transparent; }
+.acciones { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.boton { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--acento); background: var(--acento); color: var(--fondo); cursor: pointer; }
+.boton.secundario { background: transparent; color: var(--acento); }
+.boton:disabled { opacity: 0.45; cursor: default; }
+.salida { min-height: 6em; margin: 0 auto 6px; white-space: pre-wrap; font-size: 1.25rem; max-width: 60ch; text-align: left; }
+
+/* --- visor de eventos ---------------------------------------------------- */
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 14px; }
+.visor-tarjeta { margin-top: 12px; }
+.visor { max-height: 240px; overflow: auto; font-size: 0.8rem; }
+.visor ol { list-style: none; margin: 0; padding: 0; }
+.entrada { padding: 3px 0; border-bottom: 1px solid var(--borde); word-break: break-all; }
+.entrada-stats { color: var(--apagado); }
+.entrada-pagina .evento { color: var(--acento); }
+.entrada-sistema .evento { color: var(--reintento); }
+.hora, .id { color: var(--apagado); }
+
+@media (prefers-reduced-motion: reduce) {
+  .contenedor-pagina, .punto-cliente, .mensaje-grande, .punto-conectando { animation: none; }
+  .barra, .reaccion { transition: none; }
+}
+
+/* --- móvil --------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .reaccion { width: 68px; height: 68px; font-size: 1.9rem; }
+  .reacciones { gap: 8px; }
+  .eje-y, .eje-x { font-size: 20px; }
+  .pagina { padding: 20px 14px; min-height: 300px; }
+}

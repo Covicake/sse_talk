@@ -1,0 +1,14 @@
+{
+  "name": "@sse-talk/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "ensayo": "NODE_OPTIONS=--experimental-eventsource vitest run --config vitest.ensayo.config.ts",
+    "typecheck": "tsc -p .",
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/server.js",
+    "dev": "node --watch --experimental-strip-types src/main.ts"
+  },
+  "dependencies": { "@sse-talk/shared": "*" }
+}
